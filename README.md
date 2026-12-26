@@ -1,87 +1,48 @@
 # Settlement System (C++)
 
-A clean and modular C++ implementation of a settlement management system demonstrating core object-oriented design principles, resource management, building construction, and time-based production — all without relying on any game engine.
+> A console simulation of a settlement that spends resources on buildings and produces goods over time.
 
----
+Written in plain C++ without a game engine to show object-oriented design. The demo starts a city with wood and stone, constructs buildings and simulates ten days.
 
-## 📌 Overview
+## Features
 
-This project simulates a settlement system where:
+- Resources: wood, stone, gold, food and weaponry
+- Buildings with a cost, a production interval and an output
+- Major and minor settlement types sharing one base class
+- Notifications through an interface, so the output method can be replaced
+- Automatic memory management with `std::unique_ptr`
 
-- Resources (wood, stone, gold, food, weaponry) are managed  
-- Buildings can be constructed if enough resources are available  
-- Built structures produce resources over time  
-- Major and minor settlements behave differently  
+| Building | Cost | Produces | Every |
+| --- | --- | --- | --- |
+| Farmhouse | 50 wood | 20 food | 2 days |
+| Blacksmith I | 80 wood, 40 stone | 5 weaponry | 4 days |
 
-It is implemented in **standard C++**, making it ideal for learning OOP, simulation logic, and game system foundations.
+## Files
 
----
+- `main.cpp` - ten-day demo
+- `Settlement.h` - base class
+- `MajorSettlement.h`, `MinorSettlement.h` - settlement types
+- `Building.h`, `Buildings.h` - building base class and the two buildings
+- `Resource.h`, `ResourceManager.h` - resource types and storage
+- `Notification.h` - notification interface and console output
+- `SettlementSystem.exe` - ready-built Windows program
 
-## 🛠️ Features
-
-✔ Pure C++, no game engine  
-✔ Object-oriented design (classes, inheritance, interfaces)  
-✔ Resource tracking and consumption  
-✔ Building construction and production logic  
-✔ UI notification system via interface (console-based)  
-✔ Easy to extend and customize  
-
----
-
-## 📦 File Structure
-
-Settlement-System-CPP/
-├── main.cpp  
-├── Resource.h  
-├── Notification.h  
-├── ResourceManager.h  
-├── Building.h  
-├── Buildings.h  
-├── Settlement.h  
-├── MajorSettlement.h  
-├── MinorSettlement.h  
-├── README.md  
-
----
-
-## 🚀 Getting Started
-
-### Requirements
-
-- C++ compiler (g++, MinGW, or MSVC)
-- VS Code or any C++ compatible IDE
-
-### Build & Run
+## Getting started
 
 ```bash
-g++ main.cpp -o SettlementSystem
-SettlementSystem
+git clone https://github.com/DURKESH-KUMAR/Settlement-System-CPP.git
+cd Settlement-System-CPP
 ```
 
----
+```bash
+g++ -std=c++17 main.cpp -o SettlementSystem
+./SettlementSystem
+```
 
-## 🧠 Design Overview
+## Adding a building
 
-- `ResourceManager` handles resource storage and updates  
-- `Building` is a base class for all constructible buildings  
-- Buildings define construction cost and production interval  
-- `MajorSettlement` supports building construction  
-- `MinorSettlement` produces resources automatically  
-- `INotificationListener` decouples UI from core logic  
+Create a class in `Buildings.h` that inherits from `Building`, and set its `Name`, `Interval`, `Cost` and `Production`.
 
----
+## Author
 
-## 🎯 Purpose
-
-This project was created as a **take-home / interview-style assignment** to demonstrate:
-
-- Clean C++ design
-- OOP fundamentals
-- System-level thinking used in game development
-
----
-
-## 👤 Author
-
-**Durkesh Kumar S**  
-Game Developer | C++ | Unreal Engine | Unity
+**Durkesh Kumar S** - [GitHub](https://github.com/DURKESH-KUMAR) | [LinkedIn](https://www.linkedin.com/in/durkeshkumar)
